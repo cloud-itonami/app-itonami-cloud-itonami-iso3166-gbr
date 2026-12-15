@@ -1,0 +1,117 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-gbr
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gbrmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-gbr")
+  (:iri-base "https://itonami.cloud/ns/gbr-market-entry-compliance#")
+
+  (class :gbr-market-entry-compliance/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:gbr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gbr-market-entry-compliance/entityId)
+    (:required [:gbr-market-entry-compliance/entityId :gbr-market-entry-compliance/legalName :gbr-market-entry-compliance/incorporationDate :gbr-market-entry-compliance/vatNumber :gbr-market-entry-compliance/vatVerified :gbr-market-entry-compliance/entityType :gbr-market-entry-compliance/registeredAddress])
+    (:invariant "Every MarketEntryEntity must carry a non-empty legalName and a valid ISO 3166 GBR incorporation jurisdiction before any compliance check may")
+    (:meaning "governed-entity"))
+
+  (class :gbr-market-entry-compliance/StatutoryObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:gbr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gbr-market-entry-compliance/obligationId)
+    (:required [:gbr-market-entry-compliance/obligationId :gbr-market-entry-compliance/statuteReference :gbr-market-entry-compliance/obligationType :gbr-market-entry-compliance/dueDate :gbr-market-entry-compliance/compliant :gbr-market-entry-compliance/severity :gbr-market-entry-compliance/entityId])
+    (:invariant "A StatutoryObligation cannot be marked compliant unless its statuteReference is non-empty and its dueDate is in the future or the obligation")
+    (:meaning "obligation-tracker"))
+
+  (class :gbr-market-entry-compliance/ComplianceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:gbr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gbr-market-entry-compliance/checkId)
+    (:required [:gbr-market-entry-compliance/checkId :gbr-market-entry-compliance/checkCode :gbr-market-entry-compliance/checkResult :gbr-market-entry-compliance/checkedAt :gbr-market-entry-compliance/hardCheck :gbr-market-entry-compliance/detailMessage :gbr-market-entry-compliance/entityId])
+    (:invariant "A ComplianceCheck with hardCheck=true and checkResult=fail must produce a GovernorDirective of type=block before the entity may advance its")
+    (:meaning "verification-record"))
+
+  (class :gbr-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gbr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gbr-market-entry-compliance/catalogEntryId)
+    (:required [:gbr-market-entry-compliance/catalogEntryId :gbr-market-entry-compliance/category :gbr-market-entry-compliance/itemName :gbr-market-entry-compliance/summary :gbr-market-entry-compliance/sourceUrl :gbr-market-entry-compliance/retrievedAt])
+    (:invariant "Every CultureCatalogEntry must have a sourceUrl that was actually fetched and read on the retrievedAt timestamp; entries without a verified")
+    (:meaning "provenance-catalog"))
+
+  (class :gbr-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:gbr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gbr-market-entry-compliance/phaseId)
+    (:required [:gbr-market-entry-compliance/phaseId :gbr-market-entry-compliance/phaseName :gbr-market-entry-compliance/enteredAt :gbr-market-entry-compliance/exitedAt :gbr-market-entry-compliance/isTerminal :gbr-market-entry-compliance/entityId])
+    (:invariant "Phases must be entered in defined order; an entity cannot skip from 'registration' to 'active' without passing through 'verification' and al")
+    (:meaning "lifecycle-state"))
+
+  (class :gbr-market-entry-compliance/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:gbr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gbr-market-entry-compliance/directiveId)
+    (:required [:gbr-market-entry-compliance/directiveId :gbr-market-entry-compliance/directiveType :gbr-market-entry-compliance/rationale :gbr-market-entry-compliance/issuedAt :gbr-market-entry-compliance/isActive :gbr-market-entry-compliance/entityId])
+    (:invariant "A GovernorDirective must reference exactly one MarketEntryEntity and must include a rationale explaining the governance decision.")
+    (:meaning "governance-signal"))
+
+  (relation :gbr-market-entry-compliance/entityHasObligation
+    (:from :gbr-market-entry-compliance/MarketEntryEntity)
+    (:to :gbr-market-entry-compliance/StatutoryObligation)
+    (:foreign-key :gbr-market-entry-compliance/entityId))
+
+  (relation :gbr-market-entry-compliance/entityUndergoesCheck
+    (:from :gbr-market-entry-compliance/MarketEntryEntity)
+    (:to :gbr-market-entry-compliance/ComplianceCheck)
+    (:foreign-key :gbr-market-entry-compliance/entityId))
+
+  (relation :gbr-market-entry-compliance/entityInPhase
+    (:from :gbr-market-entry-compliance/MarketEntryEntity)
+    (:to :gbr-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :gbr-market-entry-compliance/entityId))
+
+  (relation :gbr-market-entry-compliance/governorIssuedDirective
+    (:from :gbr-market-entry-compliance/MarketEntryEntity)
+    (:to :gbr-market-entry-compliance/GovernorDirective)
+    (:foreign-key :gbr-market-entry-compliance/entityId))
+
+  (action :gbr-market-entry-compliance/register-market-entry-entity
+    (:target :gbr-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new market-entry entity record and initiate the registration phase."))
+
+  (action :gbr-market-entry-compliance/verify-vat-registration
+    (:target :gbr-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the vat-unverified HARD check against HMRC records and update the entity's verification status."))
+
+  (action :gbr-market-entry-compliance/execute-compliance-check
+    (:target :gbr-market-entry-compliance/ComplianceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a named compliance check (e.g. uk-entity-missing) against the entity and record the result."))
+
+  (action :gbr-market-entry-compliance/advance-market-entry-phase
+    (:target :gbr-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the entity to the next phase in the market-entry lifecycle."))
+
+  (action :gbr-market-entry-compliance/issue-governor-directive
+    (:target :gbr-market-entry-compliance/GovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emit a directive from the market-entry-compliance governor to block, allow, or escalate an entity."))
+
+  (action :gbr-market-entry-compliance/ingest-culture-catalog-entry
+    (:target :gbr-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new entry to the UK regional-culture catalog with provenance citation."))
+
+)
