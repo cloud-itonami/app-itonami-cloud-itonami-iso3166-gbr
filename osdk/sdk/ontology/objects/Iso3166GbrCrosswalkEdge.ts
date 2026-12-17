@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Iso3166GbrConceptNode } from './Iso3166GbrConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -14,42 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CultureCatalogEntry {
+export namespace Iso3166GbrCrosswalkEdge {
   export type PropertyKeys =
-    | 'catalogEntryId'
-    | 'category'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'itemName'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'summary'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166GbrConceptNode>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'ConceptNodeId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,27 +82,33 @@ export namespace CultureCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ItemName'
+     *   display name: 'MappingRelation'
      */
-    readonly itemName: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Summary'
+     *   display name: 'TargetConceptCode'
      */
-    readonly summary: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,35 +124,35 @@ export namespace CultureCatalogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CultureCatalogEntry, CultureCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GbrCrosswalkEdge, Iso3166GbrCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureCatalogEntry.Props = keyof CultureCatalogEntry.Props,
-  > = $Osdk.Instance<CultureCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166GbrCrosswalkEdge.Props = keyof Iso3166GbrCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166GbrCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureCatalogEntry.Props = keyof CultureCatalogEntry.Props,
+    K extends keyof Iso3166GbrCrosswalkEdge.Props = keyof Iso3166GbrCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CultureCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166GbrCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CultureCatalogEntry';
-  primaryKeyApiName: 'catalogEntryId';
+  apiName: 'Iso3166GbrCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CultureCatalogEntry.ObjectSet;
-    props: CultureCatalogEntry.Props;
-    linksType: CultureCatalogEntry.Links;
-    strictProps: CultureCatalogEntry.StrictProps;
-    requiredProps: 'catalogEntryId';
-    apiName: 'CultureCatalogEntry';
-    description: 'A single entry in the UK regional-culture catalog, covering national dishes, protected products, beverages, crafts, festivals, or heritage sites.';
-    displayName: 'Culture Catalog Entry';
+    objectSet: Iso3166GbrCrosswalkEdge.ObjectSet;
+    props: Iso3166GbrCrosswalkEdge.Props;
+    linksType: Iso3166GbrCrosswalkEdge.Links;
+    strictProps: Iso3166GbrCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166GbrCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-GBR concepts to external registries.';
+    displayName: 'ISO3166-GBR Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,34 +160,42 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      sourceConcept: $ObjectMetadata.Link<Iso3166GbrConceptNode, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'catalogEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'ConceptNodeId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,27 +217,33 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ItemName'
+       *   display name: 'MappingRelation'
        */
-      itemName: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Summary'
+       *   display name: 'TargetConceptCode'
        */
-      summary: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,21 +257,21 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CultureCatalogEntry';
+    rid: 'ri.Iso3166GbrCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'catalogEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CultureCatalogEntry = {
+export const Iso3166GbrCrosswalkEdge = {
   type: 'object',
-  apiName: 'CultureCatalogEntry',
+  apiName: 'Iso3166GbrCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'catalogEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CultureCatalogEntry',
+    rid: 'ri.Iso3166GbrCrosswalkEdge',
   },
-} satisfies CultureCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as CultureCatalogEntry;
+} satisfies Iso3166GbrCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166GbrCrosswalkEdge;
