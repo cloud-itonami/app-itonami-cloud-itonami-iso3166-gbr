@@ -8,31 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace executeComplianceCheck {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkCode: {
-      displayName: 'CheckCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    checkedAt: {
-      displayName: 'CheckedAt';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    checkId: {
-      displayName: 'CheckId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    checkResult: {
-      displayName: 'CheckResult';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,10 +29,10 @@ export namespace executeComplianceCheck {
       nullable: false;
       type: 'timestamp';
     };
-    detailMessage: {
-      displayName: 'DetailMessage';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -52,12 +40,6 @@ export namespace executeComplianceCheck {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,11 +53,35 @@ export namespace executeComplianceCheck {
       nullable: false;
       type: 'string';
     };
-    hardCheck: {
-      displayName: 'HardCheck';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace executeComplianceCheck {
   };
 
   /**
-   * Run a named compliance check (e.g. uk-entity-missing) against the entity and record the result.
+   * Record a verified crosswalk edge from ISO3166-GBR.
    */
   export interface Params {
-    readonly checkCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly checkId: ActionParam.PrimitiveType<'string'>;
-
-    readonly checkResult: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly detailMessage?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hardCheck?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace executeComplianceCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a named compliance check (e.g. uk-entity-missing) against the entity and record the result.
+     * Record a verified crosswalk edge from ISO3166-GBR.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: executeComplianceCheck.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<executeComplianceCheck.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run a named compliance check (e.g. uk-entity-missing) against the entity and record the result.
+ * Record a verified crosswalk edge from ISO3166-GBR.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkCode
- * @param {ActionParam.PrimitiveType<"timestamp">} checkedAt
- * @param {ActionParam.PrimitiveType<"string">} checkId
- * @param {ActionParam.PrimitiveType<"string">} checkResult
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [detailMessage]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hardCheck]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface executeComplianceCheck extends ActionDefinition<executeComplianceCheck.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'executeComplianceCheck';
-    description: 'Run a named compliance check (e.g. uk-entity-missing) against the entity and record the result.';
-    displayName: 'Execute Compliance Check';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-GBR.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ComplianceCheck: {
+      Iso3166GbrCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: executeComplianceCheck.ParamsDefinition;
-    rid: 'ri.action.execute-compliance-check';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'execute-compliance-check';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: executeComplianceCheck.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'executeComplianceCheck';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'execute-compliance-check';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const executeComplianceCheck: executeComplianceCheck = {
-  apiName: 'executeComplianceCheck',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'execute-compliance-check',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
